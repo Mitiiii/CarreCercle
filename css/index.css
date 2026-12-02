@@ -1,0 +1,252 @@
+/* fonts */
+@font-face {
+	font-family: "Inter";
+	src: url("../src/fonts/Inter-Regular.otf") format("opentype");
+	/* version romain */
+	font-weight: normal;
+	font-style: normal;
+}
+@font-face {
+	font-family: "Inter";
+	src: url("../src/fonts/Inter-Italic.otf") format("opentype");
+	/* version italique */
+	font-weight: normal;
+	font-style: italic;
+}
+@font-face {
+	font-family: "Inter";
+	src: url("../src/fonts/Inter-ExtraLightItalic.otf") format("opentype");
+	/* version italique light*/
+	font-weight: 100;
+	font-style: italic;
+}
+@font-face {
+	font-family: "Inter";
+	src: url("../src/fonts/Inter-ExtraLight.otf") format("opentype");
+	/* version romain light */
+	font-weight: 100;
+	font-style: normal;
+}
+@font-face {
+	font-family: "Inter";
+	src: url("../src/fonts/Inter-ExtraBold.otf") format("opentype");
+	/* version romain gras */
+	font-weight: bold;
+	font-style: normal;
+}
+@font-face {
+	font-family: "inika";
+	src: url("../src/fonts/Inika-Regular.ttf") format("truetype");
+	/* version romain gras */
+	font-weight: normal;
+	font-style: normal;
+}
+@font-face {
+	font-family: "inika";
+	src: url("../src/fonts/Inika-Bold.ttf") format("truetype");
+	/* version romain gras */
+	font-weight: bold;
+	font-style: normal;
+}
+@font-face {
+	font-family: "major";
+	src: url("../src/fonts/major-mono-display-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+	font-family: "monofett";
+	src: url("../src/fonts/monofett-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+	font-family: "choso";
+	src: url("../src/fonts/Choso-Pintado.otf") format("opentype");
+}
+@font-face {
+	font-family: "charis";
+	src: url("../src/fonts/charis-sil-latin-400-normal.woff2") format("woff2");
+	/* version romain */
+	font-weight: normal;
+	font-style: normal;
+}
+@font-face {
+	font-family: "charis";
+	src: url("../src/fonts/charis-sil-latin-400-italic.woff2") format("woff2");
+	/* version italique */
+	font-weight: normal;
+	font-style: italic;
+}
+@font-face {
+	font-family: "charis";
+	src: url("../src/fonts/charis-sil-latin-700-normal.woff2") format("woff2");
+	/* version romain gras*/
+	font-weight: bold;
+	font-style: normal;
+}
+@font-face {
+	font-family: "charis";
+	src: url("../src/fonts/charis-sil-latin-700-italic.woff2") format("woff2");
+	/* version italique gras */
+	font-weight: bold;
+	font-style: italic;
+}
+
+/* variables */
+:root {
+	--color1: rgb(205, 130, 0);
+	--color2: rgb(50, 255, 30);
+	--main-font-size: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	grid-template-rows: 1fr 1fr;
+}
+
+/* définitions */
+section, a {
+    padding: 1vh 6vw 3vh 6vw;
+    font-family: "major";
+    text-align: center;
+    place-content: center;
+    background-color: black;
+    color: white;
+	text-decoration: none; 
+	line-height: 15px;
+}
+
+h1 {
+    text-transform: uppercase;
+	line-height: 50px;
+	font-size: 30px;
+}
+
+h2 {
+	line-height: 22px;
+}
+
+.miniShapes {
+	font-family: "choso";
+	font-size: xx-large;
+}
+
+.prononciation {
+	font-family: "charis";
+    color: gray;
+}
+
+.type {
+    font-size: 15px;
+	font-family: "charis";
+	text-transform: uppercase;
+	letter-spacing: 4px;
+}
+
+p {
+    font-weight: bold;
+    font-size: var(--main-font-size);
+    line-height: 24px;
+}
+
+.defTag {
+    font-family: "monofett";
+    text-transform: uppercase;
+    font-size: x-large;
+	font-weight: normal;
+}
+
+i {
+	font-weight: normal;
+}
+
+q::before,
+q::after {
+    content: "";
+}
+
+q {
+	font-family: "inika";
+    font-style: italic;
+    font-weight: normal;
+	font-size: 16px;
+}
+
+/* caches */
+.moveable {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    place-content: center;  
+    transition: transform 500ms;
+}
+
+.moveable.moveDown {
+    transform: translateY(+100%);
+}
+
+.moveable.moveUp {
+    transform: translateY(-100%);
+}
+
+#circleBox1 {
+    background-color: var(--color1);
+}
+
+#squareBox1 {
+    left: 50%;
+    background-color: var(--color1);
+}
+
+#squareBox2 {
+    top: 50%;
+    background-color: var(--color2);
+}
+
+#circleBox2 {
+    top: 50%;
+    left: 50%;
+    background-color: var(--color2);
+}
+
+.shapes {
+    margin: auto;
+    background-color: black;
+    cursor: pointer;
+}
+
+.circles {
+    height: 10.2vw;
+    width: 10.2vw;
+    border-radius: 50%;
+}
+
+.squares {
+    height: 9vw;
+    width: 9vw;
+}
+
+/* filtres couleurs */
+.filters {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    backdrop-filter: invert(100%);
+    z-index: calc(infinity);
+    pointer-events: none;
+}
+
+#filter2 {
+    top: 50%;
+    left: 50%;
+}
+
+
